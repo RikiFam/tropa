@@ -1,0 +1,24 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-feature android:name="android.hardware.type.watch"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <application android:allowBackup="false" android:dataExtractionRules="@xml/no_routes" android:label="Тропа" android:icon="@drawable/trail" android:theme="@style/Trail">
+        <meta-data android:name="com.google.android.wearable.standalone" android:value="false"/>
+        <activity android:name=".Dial" android:taskAffinity="${applicationId}.navigation" android:exported="true" android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <service android:name=".Receiver" android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.REQUEST_RECEIVED"/>
+                <data android:scheme="wear" android:host="*" android:pathPrefix="/trail/"/>
+            </intent-filter>
+        </service>
+        <service android:name=".Hike" android:exported="false" android:foregroundServiceType="location"/>
+    </application>
+</manifest>
